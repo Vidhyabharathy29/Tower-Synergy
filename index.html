@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>TOWER SYNERGY – 2D Tactical Tower Defense</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <canvas id="menu-bg-canvas" class="menu-bg-canvas" aria-hidden="true"></canvas>
+      <div class="menu-bg-art" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-pattern"></div>
+      </div>
+
+      <div class="menu-container">
+        <div class="menu-badge">2D STRATEGY DEFENSE</div>
+        <h1 class="game-title">
+          <span class="title-top">TOWER</span>
+          <span class="title-bottom">SYNERGY</span>
+        </h1>
+        <p class="game-subtitle">
+          Position towers, weave elemental synergy links, and defend your citadel across four realms.
+        </p>
+
+        <div class="menu-synergy-preview" aria-hidden="true">
+          <span class="pill pill-archer">🏹 Archer</span>
+          <span class="link-dot">⚡</span>
+          <span class="pill pill-energy">⚡ Energy</span>
+          <span class="link-dot">❄️</span>
+          <span class="pill pill-ice">❄️ Ice</span>
+          <span class="link-dot">💥</span>
+          <span class="pill pill-cannon">💣 Cannon</span>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-start-game" class="btn btn-primary btn-xl" type="button">
+            <span class="btn-icon">▶</span>
+            <span>Start Game</span>
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary btn-lg" type="button">
+            <span class="btn-icon">🗺️</span>
+            <span>Level Selection</span>
+          </button>
+          <div class="menu-row-actions">
+            <button id="btn-how-to-play" class="btn btn-glass" type="button">
+              <span class="btn-icon">📖</span>
+              <span>How to Play</span>
+            </button>
+            <button id="btn-menu-sound" class="btn btn-glass" type="button">
+              <span class="btn-icon" id="menu-sound-icon">🔊</span>
+              <span id="menu-sound-label">Sound: ON</span>
+            </button>
+            <button id="btn-settings" class="btn btn-glass" type="button">
+              <span class="btn-icon">⚙️</span>
+              <span>Settings</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-progress-strip" id="menu-progress-strip">
+          <span>Campaign: <strong id="menu-cleared-count">0 / 4</strong> Levels</span>
+          <span class="divider">•</span>
+          <span>Total Best Score: <strong id="menu-total-score">0</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION SCREEN ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <header class="subscreen-header">
+        <button id="btn-levels-back" class="btn btn-glass btn-sm" type="button">← Back</button>
+        <h2>Select Battlefield</h2>
+        <button id="btn-levels-sound" class="btn btn-glass btn-sm" type="button" aria-label="Toggle Sound">🔊</button>
+      </header>
+      <div class="levels-grid" id="levels-grid">
+        <!-- Populated dynamically by js/ui.js -->
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="Battlefield">
+      <!-- Top HUD -->
+      <header class="game-hud" id="game-hud">
+        <div class="hud-group hud-left">
+          <button id="btn-hud-menu" class="btn-icon-only" type="button" title="Level Select / Menu" aria-label="Menu">☰</button>
+          <div class="hud-level-info">
+            <div class="hud-level-name" id="hud-level-name">Forest Outpost</div>
+            <div class="hud-wave-row">
+              <span id="hud-wave-text">Wave 0 / 5</span>
+              <div class="wave-progress-bar">
+                <div class="wave-progress-fill" id="hud-wave-progress"></div>
+              </div>
+            </div>
+          </div>
+          <button id="btn-next-wave" class="btn btn-accent btn-sm" type="button" title="Start / Send Next Wave (W)">
+            <span id="btn-next-wave-label">Start Wave 1</span>
+          </button>
+        </div>
+
+        <div class="hud-group hud-stats">
+          <div class="stat-chip stat-coins" title="Coins">
+            <span class="chip-icon">🪙</span>
+            <span class="chip-val" id="hud-coins">220</span>
+          </div>
+          <div class="stat-chip stat-hp" title="Base Health">
+            <span class="chip-icon">❤️</span>
+            <div class="hp-chip-inner">
+              <span class="chip-val" id="hud-hp">20/20</span>
+              <div class="hud-hp-track"><div class="hud-hp-fill" id="hud-hp-bar"></div></div>
+            </div>
+          </div>
+          <div class="stat-chip stat-score" title="Score">
+            <span class="chip-icon">⭐</span>
+            <span class="chip-val" id="hud-score">0</span>
+          </div>
+          <div class="stat-chip stat-synergy" title="Active Tower Synergies">
+            <span class="chip-icon">🔗</span>
+            <span class="chip-val" id="hud-synergy-count">0</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-controls">
+          <button id="btn-speed" class="btn btn-glass btn-sm" type="button" title="Toggle Game Speed (F)">1x</button>
+          <button id="btn-pause" class="btn btn-glass btn-sm" type="button" title="Pause / Resume (Space)">⏸</button>
+          <button id="btn-hud-sound" class="btn btn-glass btn-sm" type="button" title="Sound ON/OFF">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-glass btn-sm" type="button" title="Restart Level (R)">↻</button>
+        </div>
+      </header>
+
+      <!-- Main Workspace: Canvas + Control Dock -->
+      <div class="game-workspace">
+        <div class="arena-container" id="arena-container">
+          <canvas id="game-canvas"></canvas>
+
+          <!-- Level 1 Tutorial Callout -->
+          <div class="tutorial-banner hidden" id="tutorial-banner" role="status">
+            <span class="tutorial-badge">GUIDE</span>
+            <span id="tutorial-text">Select an Archer Tower below and tap a glowing green tile to defend the path!</span>
+            <button id="btn-dismiss-tutorial" class="tutorial-close" type="button" aria-label="Dismiss hint">✕</button>
+          </div>
+
+          <!-- Wave Banner Toast -->
+          <div class="wave-toast hidden" id="wave-toast"></div>
+
+          <!-- Desktop Hover Tooltip -->
+          <div class="canvas-tooltip hidden" id="canvas-tooltip"></div>
+        </div>
+
+        <!-- Bottom/Side Dock -->
+        <aside class="controls-dock" id="controls-dock">
+          <!-- Interactive Commander Powers -->
+          <div class="powers-panel" id="powers-panel">
+            <div class="panel-header-row">
+              <span class="panel-title">Commander Powers</span>
+              <span class="power-hint" id="power-status-hint">Tap to cast</span>
+            </div>
+            <div class="powers-grid">
+              <button id="btn-power-meteor" class="power-btn power-meteor" type="button" title="Meteor Strike [Q] — Tap map to blast enemies">
+                <span class="power-key">[Q]</span>
+                <span class="power-icon">☄️</span>
+                <span class="power-name">Meteor</span>
+                <span class="power-cd" id="cd-meteor">READY</span>
+              </button>
+              <button id="btn-power-frost" class="power-btn power-frost" type="button" title="Frost Nova [E] — Freeze all enemies on screen">
+                <span class="power-key">[E]</span>
+                <span class="power-icon">❄️</span>
+                <span class="power-name">Frost Nova</span>
+                <span class="power-cd" id="cd-frost">READY</span>
+              </button>
+              <button id="btn-power-overdrive" class="power-btn power-overdrive" type="button" title="Synergy Overdrive [T] — +55% Attack Speed to all towers">
+                <span class="power-key">[T]</span>
+                <span class="power-icon">⚡</span>
+                <span class="power-name">Overdrive</span>
+                <span class="power-cd" id="cd-overdrive">READY</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tower Selection Panel -->
+          <div class="tower-build-panel" id="tower-build-panel">
+            <div class="panel-header-row">
+              <span class="panel-title">Build Towers</span>
+              <button id="btn-cancel-build" class="btn btn-danger btn-xs hidden" type="button">Cancel Placement</button>
+            </div>
+            <div class="tower-buttons-grid" id="tower-buttons-grid">
+              <!-- Populated by js/ui.js -->
+            </div>
+          </div>
+
+          <!-- Selected Tower Inspector OR Synergy Quick Guide -->
+          <div class="tower-inspector" id="tower-inspector">
+            <div id="inspector-empty" class="inspector-empty">
+              <div class="inspector-empty-title">🔗 Synergy Guide</div>
+              <ul class="synergy-cheat-list">
+                <li><span class="syn-tag syn-overcharge">Energy + Any</span> Boosts DMG &amp; Speed</li>
+                <li><span class="syn-tag syn-shatter">Ice + Cannon</span> +35% Shatter Blast</li>
+                <li><span class="syn-tag syn-frost">Ice + Archer</span> Frost-Tipped Arrows</li>
+                <li><span class="syn-tag syn-crossfire">Archer + Cannon</span> +15% Range &amp; DMG</li>
+              </ul>
+              <p class="inspector-tip">Select a tower to place, or click/tap an existing tower to upgrade or sell.</p>
+            </div>
+
+            <div id="inspector-active" class="inspector-active hidden">
+              <div class="inspector-header">
+                <div>
+                  <span class="inspector-name" id="insp-name">Archer Tower</span>
+                  <span class="inspector-level" id="insp-level">Lv. 1</span>
+                </div>
+                <div class="inspector-header-actions">
+                  <button id="btn-target-mode" class="btn btn-glass btn-xs" type="button" title="Cycle Target Priority">Target: First</button>
+                  <button id="btn-close-inspector" class="btn-icon-only btn-xs" type="button" aria-label="Close inspector">✕</button>
+                </div>
+              </div>
+
+              <div class="inspector-stats">
+                <div class="insp-stat"><span>DMG</span><strong id="insp-dmg">18</strong></div>
+                <div class="insp-stat"><span>SPD</span><strong id="insp-spd">1.6/s</strong></div>
+                <div class="insp-stat"><span>RNG</span><strong id="insp-rng">2.8</strong></div>
+                <div class="insp-stat"><span>KILLS</span><strong id="insp-kills">0</strong></div>
+              </div>
+
+              <div class="inspector-synergies" id="insp-synergies"></div>
+
+              <div class="inspector-actions">
+                <button id="btn-upgrade-tower" class="btn btn-primary btn-sm" type="button">
+                  <span>⬆ Upgrade</span>
+                  <span class="action-cost" id="insp-upgrade-cost">55🪙</span>
+                </button>
+                <button id="btn-sell-tower" class="btn btn-danger btn-sm" type="button">
+                  <span>💰 Sell</span>
+                  <span class="action-cost" id="insp-sell-val">+42🪙</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== OVERLAYS & MODALS ==================== -->
+
+    <!-- How to Play Modal -->
+    <div id="modal-howto" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h3 id="howto-title">How to Play TOWER SYNERGY</h3>
+          <button class="btn-icon-only modal-close" data-close="modal-howto" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body howto-body">
+          <div class="howto-section">
+            <h4>🎯 Objective</h4>
+            <p>Prevent enemy waves from reaching your fortress base. Earn coins by defeating enemies, build towers on open terrain tiles, and link towers together to unlock powerful Synergy Combos.</p>
+          </div>
+
+          <div class="howto-grid">
+            <div class="howto-card">
+              <h4>🗼 The 4 Towers</h4>
+              <ul>
+                <li><strong>🏹 Archer (60🪙):</strong> Rapid single-target arrows with long range.</li>
+                <li><strong>💣 Cannon (100🪙):</strong> Heavy splash explosions effective against clusters &amp; armour.</li>
+                <li><strong>❄️ Ice (85🪙):</strong> Chills &amp; slows enemies, setting up lethal combos.</li>
+                <li><strong>⚡ Energy (110🪙):</strong> Zaps enemies and overcharges nearby towers!</li>
+              </ul>
+            </div>
+
+            <div class="howto-card">
+              <h4>🔗 Synergy Combos (Place within 2 tiles)</h4>
+              <ul>
+                <li><strong>⚡ Overcharge (Energy + Any):</strong> +20% to +40% Damage &amp; +15% to +30% Attack Speed.</li>
+                <li><strong>💥 Shatter (Ice + Cannon):</strong> Chilled enemies take +35% bonus Cannon damage &amp; wider blast!</li>
+                <li><strong>❄️ Frostbite (Ice + Archer):</strong> +20% Archer speed &amp; +20% bonus damage vs chilled foes.</li>
+                <li><strong>🎯 Crossfire (Archer + Cannon):</strong> +15% Range &amp; +15% Damage to both towers.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="howto-grid">
+            <div class="howto-card">
+              <h4>💻 Laptop Controls</h4>
+              <ul>
+                <li><strong>Click:</strong> Select tower button, then click any buildable tile.</li>
+                <li><strong>Hover:</strong> Preview range &amp; synergy links before placing, or inspect built towers.</li>
+                <li><strong>Shortcuts:</strong> <code>1-4</code> Towers • <code>Q/E/T</code> Powers • <code>W</code> Wave • <code>Space</code> Pause • <code>F</code> Speed • <code>U</code> Upgrade • <code>S</code> Sell</li>
+              </ul>
+            </div>
+
+            <div class="howto-card">
+              <h4>📱 Mobile Controls</h4>
+              <ul>
+                <li><strong>Tap</strong> a large tower card to select it.</li>
+                <li><strong>Tap</strong> any highlighted grid tile to place immediately.</li>
+                <li><strong>Tap</strong> an existing tower to open Upgrade, Target Priority, and Sell buttons.</li>
+                <li>Supports both <strong>Portrait</strong> and <strong>Landscape</strong> with zero accidental scrolling.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary modal-close" data-close="modal-howto" type="button">Got It!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="settings-title">Settings</h3>
+          <button class="btn-icon-only modal-close" data-close="modal-settings" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body settings-body">
+          <label class="setting-row">
+            <div>
+              <strong>Master Sound</strong>
+              <small>Enable synthesized game sound effects</small>
+            </div>
+            <input type="checkbox" id="set-sound" checked />
+          </label>
+          <label class="setting-row">
+            <div>
+              <strong>Synergy Connection Beams</strong>
+              <small>Show glowing links between synergized towers</small>
+            </div>
+            <input type="checkbox" id="set-synergy-beams" checked />
+          </label>
+          <label class="setting-row">
+            <div>
+              <strong>Tutorial Hints</strong>
+              <small>Display tactical tips on Level 1</small>
+            </div>
+            <input type="checkbox" id="set-tutorial" checked />
+          </label>
+          <label class="setting-row">
+            <div>
+              <strong>Default Fast Forward (2x)</strong>
+              <small>Start levels at 2x speed automatically</small>
+            </div>
+            <input type="checkbox" id="set-fast-default" />
+          </label>
+          <div class="setting-danger-zone">
+            <button id="btn-reset-progress" class="btn btn-danger btn-sm" type="button">Reset Saved Progress</button>
+            <span id="reset-confirm-msg" class="hidden">Tap again to confirm wipe!</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary modal-close" data-close="modal-settings" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="overlay-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card modal-sm">
+        <div class="modal-header">
+          <h3 id="pause-title">Game Paused</h3>
+        </div>
+        <div class="modal-body overlay-actions-col">
+          <button id="btn-resume" class="btn btn-primary btn-lg" type="button">▶ Resume Battle</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">↻ Restart Level</button>
+          <button id="btn-pause-sound" class="btn btn-glass" type="button">🔊 Sound: ON</button>
+          <button id="btn-pause-levels" class="btn btn-glass" type="button">🗺️ Level Selection</button>
+          <button id="btn-pause-menu" class="btn btn-glass" type="button">🏠 Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Overlay -->
+    <div id="overlay-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="modal-card modal-md result-card victory-card">
+        <div class="result-banner">🏆 VICTORY!</div>
+        <h3 id="victory-title">Forest Outpost Secured</h3>
+        <div class="stars-display" id="victory-stars">★★★</div>
+        <p class="result-subtitle" id="victory-subtitle">Your synergy network crushed the invasion!</p>
+        <div class="result-stats-grid">
+          <div class="res-stat"><span>Final Score</span><strong id="vic-score">0</strong></div>
+          <div class="res-stat"><span>Best Score</span><strong id="vic-best">0</strong></div>
+          <div class="res-stat"><span>Base HP</span><strong id="vic-hp">20/20</strong></div>
+          <div class="res-stat"><span>Enemies Slain</span><strong id="vic-kills">0</strong></div>
+        </div>
+        <div class="overlay-actions-grid">
+          <button id="btn-next-level" class="btn btn-primary btn-lg" type="button">Next Level →</button>
+          <button id="btn-victory-replay" class="btn btn-secondary" type="button">↻ Replay</button>
+          <button id="btn-victory-levels" class="btn btn-glass" type="button">🗺️ Levels</button>
+          <button id="btn-victory-menu" class="btn btn-glass" type="button">🏠 Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overlay-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="modal-card modal-md result-card gameover-card">
+        <div class="result-banner danger-banner">💀 BASE DESTROYED</div>
+        <h3 id="gameover-title">Defeat at Forest Outpost</h3>
+        <p class="result-subtitle">The enemy overwhelmed your defenses. Adjust your tower synergies and try again!</p>
+        <div class="result-stats-grid">
+          <div class="res-stat"><span>Wave Reached</span><strong id="go-wave">1 / 5</strong></div>
+          <div class="res-stat"><span>Score</span><strong id="go-score">0</strong></div>
+          <div class="res-stat"><span>Enemies Slain</span><strong id="go-kills">0</strong></div>
+          <div class="res-stat"><span>Best Score</span><strong id="go-best">0</strong></div>
+        </div>
+        <div class="overlay-actions-grid">
+          <button id="btn-retry-level" class="btn btn-primary btn-lg" type="button">↻ Retry Level</button>
+          <button id="btn-gameover-levels" class="btn btn-secondary" type="button">🗺️ Levels</button>
+          <button id="btn-gameover-menu" class="btn btn-glass" type="button">🏠 Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered by dependency) -->
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/towers.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
