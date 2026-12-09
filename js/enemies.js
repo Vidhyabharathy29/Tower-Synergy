@@ -129,10 +129,6 @@
       }
       return dmg;
     }
-
-
-
-    
     update(dt, allEnemies) {
       if (this.dead || this.reachedBase) return;
 

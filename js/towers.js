@@ -150,12 +150,10 @@
         const b = towers[j];
         const dist = Math.hypot(a.col - b.col, a.row - b.row);
         if (dist > SYNERGY_RANGE_TILES) continue;
-
         const synKey = getPairSynergyType(a.type, b.type);
         if (!synKey) continue;
         const meta = SYNERGY_META[synKey];
         links.push({ a, b, type: synKey, meta });
-
         if (synKey === 'overcharge') {
           const source = a.type === 'energy' ? a : b;
           const target = a.type === 'energy' ? b : a;
@@ -207,7 +205,6 @@
         }
       }
     }
-
     for (const t of towers) {
       t.activeSynergyTags = Array.from(seenTags.get(t.id));
     }
