@@ -16,7 +16,6 @@
       return this;
     };
   }
-
   const { GRID_COLS, GRID_ROWS, TILE_SIZE, THEMES, LEVELS, computePathCells, toPixelPath } = global.GameLevels;
   const { TOWER_DEFS, Tower, computeSynergies, previewSynergiesAt, drawSynergyLinks } = global.GameTowers;
   const { Enemy } = global.GameEnemies;
@@ -59,7 +58,6 @@
         });
       }
     }
-
     resize() {
       if (!this.canvas) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);

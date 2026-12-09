@@ -74,13 +74,11 @@
       this._tone('triangle', 392, 523.25, 0.11, 0.12, 0);
       this._tone('triangle', 523.25, 783.99, 0.16, 0.12, 0.08);
     }
-
     playSell() {
       if (!this._canPlay('sell', 80)) return;
       this._tone('sine', 780, 1180, 0.09, 0.1, 0);
       this._tone('sine', 980, 1320, 0.11, 0.08, 0.06);
     }
-
     playArcher() {
       if (!this._canPlay('archer', 70)) return;
       this._tone('triangle', 640, 260, 0.07, 0.06);
