@@ -41,6 +41,7 @@
       propType: 'crystal',
       bgGlow: 'rgba(56, 189, 248, 0.18)'
     },
+
     dark: {
       grassA: '#1d1628',
       grassB: '#241b31',
@@ -53,7 +54,6 @@
       bgGlow: 'rgba(225, 29, 72, 0.18)'
     }
   };
-
   /**
    * Helper to expand axis-aligned waypoint corners into occupied grid cells.
    */

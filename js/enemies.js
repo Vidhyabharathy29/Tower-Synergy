@@ -42,8 +42,7 @@
       armor: 0.1,
       color: '#ea580c',
       accent: '#fdba74'
-    },
-    armoured: {
+    },armoured: {
       id: 'armoured',
       name: 'Iron Golem',
       hp: 210,
@@ -70,6 +69,8 @@
       accent: '#f43f5e'
     }
   };
+
+
   class Enemy {
     constructor(type, pixelPath, levelId, waveIndex, callbacks) {
       this.type = type;
