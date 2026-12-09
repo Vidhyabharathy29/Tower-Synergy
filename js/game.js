@@ -179,7 +179,6 @@
       // Screen Shake
       this.shakeTime = 0;
       this.shakeAmp = 0;
-
       // Entities
       this.towers = [];
       this.synergyLinks = [];
@@ -188,14 +187,12 @@
       this.lightningArcs = [];
       this.particles = [];
       this.floatingTexts = [];
-
       // Wave Management
       this.waveNumber = 0;
       this.waveInProgress = false;
       this.spawnQueue = [];
       this.waveElapsed = 0;
       this.allWavesSpawned = false;
-
       // Interaction State
       this.selectedBuildType = null;
       this.selectedTower = null;
