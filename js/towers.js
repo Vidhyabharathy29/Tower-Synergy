@@ -1,12 +1,9 @@
 /* ==========================================================================
    TOWER SYNERGY - Towers, Projectiles & Synergy Engine (js/towers.js)
    ========================================================================== */
-
 (function (global) {
   'use strict';
-
   const SYNERGY_RANGE_TILES = 2.35;
-
   const TOWER_DEFS = {
     archer: {
       id: 'archer',

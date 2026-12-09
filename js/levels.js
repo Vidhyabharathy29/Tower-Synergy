@@ -4,11 +4,9 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-
   const GRID_COLS = 14;
   const GRID_ROWS = 9;
   const TILE_SIZE = 64;
-
   const THEMES = {
     forest: {
       grassA: '#234f2e',
