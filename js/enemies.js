@@ -119,11 +119,8 @@
       } else if (this.armor > 0 && sourceType === 'ice') {
         dmg = Math.max(1, Math.round(rawDamage * (1 - this.armor * 0.5)));
       }
-
-      
       this.hp -= dmg;
       this.hitFlash = 0.12;
-
       if (this.hp <= 0) {
         this.hp = 0;
         this.dead = true;

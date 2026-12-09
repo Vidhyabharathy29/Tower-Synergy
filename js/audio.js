@@ -124,19 +124,16 @@
       this._tone('sawtooth', 320, 48, 0.42, 0.16, 0);
       this._tone('sine', 120, 32, 0.45, 0.18, 0.04);
     }
-
     playFrostNova() {
       if (!this._canPlay('frostnova', 150)) return;
       this._tone('sine', 1046.5, 523.25, 0.28, 0.12, 0);
       this._tone('triangle', 1567.98, 783.99, 0.34, 0.09, 0.05);
     }
-
     playOverdrive() {
       if (!this._canPlay('overdrive', 150)) return;
       this._tone('triangle', 440, 880, 0.2, 0.12, 0);
       this._tone('sine', 659.25, 1318.5, 0.26, 0.11, 0.06);
     }
   }
-
   global.GameAudio = new SoundManager();
 })(window);
