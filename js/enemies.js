@@ -83,7 +83,6 @@
       const scale = type === 'boss'
         ? 1
         : 1 + (levelId - 1) * 0.16 + waveIndex * 0.085;
-
       this.maxHp = Math.round(this.def.hp * scale);
       this.hp = this.maxHp;
       this.baseSpeed = this.def.speed * (1 + (levelId - 1) * 0.04);
@@ -92,7 +91,6 @@
       this.scoreValue = this.def.score;
       this.baseDamage = this.def.baseDamage;
       this.armor = this.def.armor;
-
       this.progress = 0;
       this.slowFactor = 0;
       this.slowTimer = 0;

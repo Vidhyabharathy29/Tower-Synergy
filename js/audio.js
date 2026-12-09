@@ -92,7 +92,6 @@
       if (!this._canPlay('ice', 120)) return;
       this._tone('sine', 960, 1420, 0.12, 0.06);
     }
-
     playEnergy() {
       if (!this._canPlay('energy', 110)) return;
       this._tone('square', 480, 880, 0.08, 0.05);

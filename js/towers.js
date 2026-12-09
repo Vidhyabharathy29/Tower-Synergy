@@ -86,7 +86,6 @@
       ]
     }
   };
-
   const SYNERGY_META = {
     overcharge: {
       id: 'overcharge',
@@ -119,7 +118,6 @@
       glow: 'rgba(192, 132, 252, 0.55)'
     }
   };
-
   const TARGET_MODES = ['first', 'strongest', 'closest'];
 
   function getPairSynergyType(typeA, typeB) {
