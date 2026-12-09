@@ -96,12 +96,10 @@
       if (!this._canPlay('energy', 110)) return;
       this._tone('square', 480, 880, 0.08, 0.05);
     }
-
     playKill() {
       if (!this._canPlay('kill', 65)) return;
       this._tone('sine', 440, 880, 0.09, 0.06);
     }
-
     playWaveStart() {
       if (!this._canPlay('wave', 200)) return;
       this._tone('sawtooth', 220, 330, 0.18, 0.08, 0);

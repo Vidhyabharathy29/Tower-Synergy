@@ -119,7 +119,6 @@
     }
   };
   const TARGET_MODES = ['first', 'strongest', 'closest'];
-
   function getPairSynergyType(typeA, typeB) {
     const pair = [typeA, typeB].sort().join('+');
     if (pair === 'energy+energy') return 'resonance';

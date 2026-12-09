@@ -102,7 +102,6 @@
       this.reachedBase = false;
       this.facing = 0;
     }
-
     applySlow(factor, duration) {
       const effectiveFactor = this.type === 'boss' ? factor * 0.5 : factor;
       if (effectiveFactor >= this.slowFactor || this.slowTimer <= 0.1) {
@@ -110,7 +109,6 @@
       }
       this.slowTimer = Math.max(this.slowTimer, duration);
     }
-
     takeDamage(rawDamage, sourceType, sourceTower) {
       if (this.dead || this.reachedBase) return 0;
 
