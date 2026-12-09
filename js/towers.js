@@ -128,7 +128,6 @@
     if (pair === 'archer+cannon') return 'crossfire';
     return null;
   }
-
   /**
    * Recompute all synergy bonuses and visual links across all placed towers.
    */
@@ -142,11 +141,9 @@
       t.hasFrostbite = false;
       t.activeSynergyTags = [];
     }
-
     const links = [];
     const seenTags = new Map();
     for (const t of towers) seenTags.set(t.id, new Set());
-
     for (let i = 0; i < towers.length; i++) {
       for (let j = i + 1; j < towers.length; j++) {
         const a = towers[i];
@@ -156,7 +153,6 @@
 
         const synKey = getPairSynergyType(a.type, b.type);
         if (!synKey) continue;
-
         const meta = SYNERGY_META[synKey];
         links.push({ a, b, type: synKey, meta });
 
