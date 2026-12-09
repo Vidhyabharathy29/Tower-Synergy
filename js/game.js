@@ -78,7 +78,6 @@
     draw() {
       const { ctx, w, h, time } = this;
       ctx.clearRect(0, 0, w, h);
-
       // Move nodes gently
       for (const n of this.nodes) {
         n.x += n.vx * 0.016;
@@ -86,7 +85,6 @@
         if (n.x < 0.05 || n.x > 0.95) n.vx *= -1;
         if (n.y < 0.05 || n.y > 0.95) n.vy *= -1;
       }
-
       // Draw animated synergy network lines between nearby nodes
       for (let i = 0; i < this.nodes.length; i++) {
         for (let j = i + 1; j < this.nodes.length; j++) {
