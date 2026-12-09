@@ -55,18 +55,18 @@
       osc.start(t);
       osc.stop(t + duration + 0.02);
     }
-
     playClick() {
       if (!this._canPlay('click', 40)) return;
       this._tone('sine', 520, 740, 0.06, 0.07);
     }
-
     playPlace() {
       if (!this._canPlay('place', 50)) return;
       this._tone('triangle', 220, 440, 0.12, 0.14);
       this._tone('sine', 440, 660, 0.1, 0.09, 0.05);
     }
 
+
+    
     playSynergy() {
       if (!this._canPlay('synergy', 120)) return;
       this._tone('sine', 523.25, 783.99, 0.18, 0.11);

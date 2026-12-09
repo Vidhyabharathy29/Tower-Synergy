@@ -42,7 +42,8 @@
       armor: 0.1,
       color: '#ea580c',
       accent: '#fdba74'
-    },armoured: {
+    },
+    armoured: {
       id: 'armoured',
       name: 'Iron Golem',
       hp: 210,
@@ -69,8 +70,6 @@
       accent: '#f43f5e'
     }
   };
-
-
   class Enemy {
     constructor(type, pixelPath, levelId, waveIndex, callbacks) {
       this.type = type;
@@ -80,7 +79,6 @@
       this.x = pixelPath[0].x;
       this.y = pixelPath[0].y;
       this.callbacks = callbacks || {};
-
       // Gentle progression scaling across levels & waves
       const scale = type === 'boss'
         ? 1
