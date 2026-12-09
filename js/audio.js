@@ -114,13 +114,11 @@
       const notes = [523.25, 659.25, 783.99, 1046.5];
       notes.forEach((n, i) => this._tone('triangle', n, n, 0.22, 0.12, i * 0.1));
     }
-
     playGameOver() {
       if (!this._canPlay('gameover', 300)) return;
       const notes = [349.23, 311.13, 277.18, 220];
       notes.forEach((n, i) => this._tone('sawtooth', n, n * 0.94, 0.26, 0.1, i * 0.13));
     }
-
     playMeteor() {
       if (!this._canPlay('meteor', 150)) return;
       this._tone('sawtooth', 320, 48, 0.42, 0.16, 0);

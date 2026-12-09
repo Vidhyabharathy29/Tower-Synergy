@@ -145,10 +145,11 @@
       this.ui = ui;
       this.arena = document.getElementById('arena-container');
 
+
+      
       this.dpr = 1;
       this.displayW = LOGICAL_W;
       this.displayH = LOGICAL_H;
-
       this.rafId = null;
       this.lastTime = 0;
       this.elapsedSec = 0;
