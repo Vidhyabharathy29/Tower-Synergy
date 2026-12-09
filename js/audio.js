@@ -64,15 +64,11 @@
       this._tone('triangle', 220, 440, 0.12, 0.14);
       this._tone('sine', 440, 660, 0.1, 0.09, 0.05);
     }
-
-
-    
     playSynergy() {
       if (!this._canPlay('synergy', 120)) return;
       this._tone('sine', 523.25, 783.99, 0.18, 0.11);
       this._tone('triangle', 659.25, 1046.5, 0.24, 0.09, 0.07);
     }
-
     playUpgrade() {
       if (!this._canPlay('upgrade', 80)) return;
       this._tone('triangle', 392, 523.25, 0.11, 0.12, 0);

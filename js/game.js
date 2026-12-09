@@ -16,6 +16,7 @@
       return this;
     };
   }
+
   const { GRID_COLS, GRID_ROWS, TILE_SIZE, THEMES, LEVELS, computePathCells, toPixelPath } = global.GameLevels;
   const { TOWER_DEFS, Tower, computeSynergies, previewSynergiesAt, drawSynergyLinks } = global.GameTowers;
   const { Enemy } = global.GameEnemies;
@@ -37,7 +38,6 @@
       window.addEventListener('resize', () => this.resize());
       requestAnimationFrame((ts) => this.loop(ts));
     }
-
     initNodes() {
       const colors = ['#34d399', '#facc15', '#38bdf8', '#fb7185', '#c084fc'];
       for (let i = 0; i < 14; i++) {
