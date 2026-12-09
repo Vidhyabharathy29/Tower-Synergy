@@ -120,6 +120,7 @@
         dmg = Math.max(1, Math.round(rawDamage * (1 - this.armor * 0.5)));
       }
 
+      
       this.hp -= dmg;
       this.hitFlash = 0.12;
 
