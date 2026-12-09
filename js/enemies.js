@@ -70,7 +70,6 @@
       accent: '#f43f5e'
     }
   };
-
   class Enemy {
     constructor(type, pixelPath, levelId, waveIndex, callbacks) {
       this.type = type;

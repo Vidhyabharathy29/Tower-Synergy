@@ -2,7 +2,6 @@
    TOWER SYNERGY - Level Definitions & Maps (js/levels.js)
    Contains exactly 4 handcrafted levels with unique maps, themes, and waves.
    ========================================================================== */
-
 (function (global) {
   'use strict';
 

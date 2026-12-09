@@ -10,7 +10,6 @@
       this.enabled = true;
       this.lastShotAt = {};
     }
-
     init() {
       if (!this.ctx) {
         const AudioCtx = global.AudioContext || global.webkitAudioContext;
@@ -22,11 +21,9 @@
         this.ctx.resume().catch(() => {});
       }
     }
-
     setEnabled(val) {
       this.enabled = Boolean(val);
     }
-
     _canPlay(throttleKey, minGapMs) {
       if (!this.enabled) return false;
       this.init();
