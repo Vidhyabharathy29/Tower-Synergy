@@ -2,10 +2,8 @@
    TOWER SYNERGY - Web Audio Synthesizer (js/audio.js)
    Pure procedural Web Audio API sound effects, zero external files required.
    ========================================================================== */
-
 (function (global) {
   'use strict';
-
   class SoundManager {
     constructor() {
       this.ctx = null;

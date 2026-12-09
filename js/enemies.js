@@ -4,7 +4,6 @@
 
 (function (global) {
   'use strict';
-
   const ENEMY_DEFS = {
     basic: {
       id: 'basic',
