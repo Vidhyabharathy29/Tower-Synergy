@@ -124,7 +124,6 @@
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-
       // Floating embers/sparks
       ctx.fillStyle = 'rgba(251, 191, 36, 0.5)';
       for (const s of this.sparks) {
@@ -139,7 +138,6 @@
       }
     }
   }
-
   class TowerSynergyGame {
     constructor(canvas, ui) {
       this.canvas = canvas;

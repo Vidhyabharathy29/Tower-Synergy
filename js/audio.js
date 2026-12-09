@@ -105,12 +105,10 @@
       this._tone('sawtooth', 220, 330, 0.18, 0.08, 0);
       this._tone('triangle', 330, 440, 0.24, 0.09, 0.12);
     }
-
     playBaseHit() {
       if (!this._canPlay('basehit', 140)) return;
       this._tone('sawtooth', 180, 75, 0.22, 0.14);
     }
-
     playVictory() {
       if (!this._canPlay('victory', 300)) return;
       const notes = [523.25, 659.25, 783.99, 1046.5];

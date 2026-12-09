@@ -425,5 +425,4 @@
     computePathCells,
     toPixelPath
   };
-})
-(window);
+})(window);
