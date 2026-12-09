@@ -204,7 +204,6 @@
       this._bindCanvasInput();
       this._bindKeyboard();
     }
-
     _setupResize() {
       const resize = () => {
         if (!this.arena) return;
