@@ -397,6 +397,8 @@
             { type: 'fast', count: 16, interval: 0.34, pathIndex: 1, delay: 1.0 }
           ]
         },
+
+        
         {
           groups: [
             { type: 'armoured', count: 11, interval: 0.8, pathIndex: 0 },
