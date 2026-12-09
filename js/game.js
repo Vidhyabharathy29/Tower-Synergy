@@ -21,7 +21,6 @@
   const { Enemy } = global.GameEnemies;
   const LOGICAL_W = GRID_COLS * TILE_SIZE; // 896
   const LOGICAL_H = GRID_ROWS * TILE_SIZE; // 576
-
   /**
    * Animated live mini-battlefield behind the Main Menu.
    */
