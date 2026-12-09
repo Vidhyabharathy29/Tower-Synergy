@@ -1,7 +1,6 @@
 /* ==========================================================================
    TOWER SYNERGY - Enemy Types & Boss System (js/enemies.js)
    ========================================================================== */
-
 (function (global) {
   'use strict';
   const ENEMY_DEFS = {

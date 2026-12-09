@@ -1,10 +1,8 @@
 /* ==========================================================================
    TOWER SYNERGY - Core Engine, Canvas Renderer & Loop (js/game.js)
    ========================================================================== */
-
 (function (global) {
   'use strict';
-
   // Safe fallback for older mobile WebViews lacking CanvasRenderingContext2D.roundRect
   if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
     CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -18,11 +16,9 @@
       return this;
     };
   }
-
   const { GRID_COLS, GRID_ROWS, TILE_SIZE, THEMES, LEVELS, computePathCells, toPixelPath } = global.GameLevels;
   const { TOWER_DEFS, Tower, computeSynergies, previewSynergiesAt, drawSynergyLinks } = global.GameTowers;
   const { Enemy } = global.GameEnemies;
-
   const LOGICAL_W = GRID_COLS * TILE_SIZE; // 896
   const LOGICAL_H = GRID_ROWS * TILE_SIZE; // 576
 
