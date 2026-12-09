@@ -144,9 +144,6 @@
       this.ctx = canvas.getContext('2d');
       this.ui = ui;
       this.arena = document.getElementById('arena-container');
-
-
-      
       this.dpr = 1;
       this.displayW = LOGICAL_W;
       this.displayH = LOGICAL_H;
@@ -156,7 +153,6 @@
       this.running = false;
       this.paused = false;
       this.ended = false;
-
       // Level State
       this.level = null;
       this.theme = null;
@@ -165,7 +161,6 @@
       this.pixelPaths = [];
       this.terrainDetails = [];
       this.ambientParticles = [];
-
       // Economy & Battle State
       this.coins = 0;
       this.hp = 20;
