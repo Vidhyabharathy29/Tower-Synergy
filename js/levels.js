@@ -416,7 +416,6 @@
       ]
     }
   ];
-
   global.GameLevels = {
     GRID_COLS,
     GRID_ROWS,

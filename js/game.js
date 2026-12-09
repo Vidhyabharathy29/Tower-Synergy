@@ -67,7 +67,6 @@
       this.canvas.height = Math.round(this.h * dpr);
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
     loop(ts) {
       const menuEl = document.getElementById('screen-menu');
       if (menuEl && menuEl.classList.contains('active') && this.canvas) {
@@ -76,7 +75,6 @@
       }
       requestAnimationFrame((t) => this.loop(t));
     }
-
     draw() {
       const { ctx, w, h, time } = this;
       ctx.clearRect(0, 0, w, h);

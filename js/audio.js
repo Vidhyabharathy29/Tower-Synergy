@@ -83,13 +83,11 @@
       if (!this._canPlay('archer', 70)) return;
       this._tone('triangle', 640, 260, 0.07, 0.06);
     }
-
     playCannon() {
       if (!this._canPlay('cannon', 110)) return;
       this._tone('sawtooth', 150, 42, 0.2, 0.12);
       this._tone('sine', 95, 32, 0.22, 0.14);
     }
-
     playIce() {
       if (!this._canPlay('ice', 120)) return;
       this._tone('sine', 960, 1420, 0.12, 0.06);
