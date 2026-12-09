@@ -168,7 +168,6 @@
       this.score = 0;
       this.kills = 0;
       this.speed = 1;
-
       // Commander Powers
       this.powers = {
         meteorCd: 0,
@@ -177,7 +176,6 @@
         overdriveActive: 0
       };
       this.targetingPower = null; // 'meteor' | null
-
       // Screen Shake
       this.shakeTime = 0;
       this.shakeAmp = 0;
