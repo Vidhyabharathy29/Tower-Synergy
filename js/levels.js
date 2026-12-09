@@ -77,7 +77,6 @@
     }
     return occupied;
   }
-
   /**
    * Convert grid waypoint list to pixel coordinates at tile centers.
    */
@@ -93,7 +92,6 @@
       return { x, y, c, r };
     });
   }
-
   const LEVELS = [
     {
       id: 1,
